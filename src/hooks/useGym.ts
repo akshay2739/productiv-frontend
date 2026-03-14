@@ -39,7 +39,9 @@ export function useGym() {
       await apiPost(API_ROUTES.GYM.LOG, req);
       await refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      throw err;
     }
   }, [refetch]);
 

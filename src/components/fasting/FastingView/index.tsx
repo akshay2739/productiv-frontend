@@ -18,7 +18,7 @@ import { FASTING_PROTOCOL_LABELS, PILLAR_COLORS } from '@/constants/pillars';
 import { FastingViewProps } from './types';
 
 export function FastingView({ className }: FastingViewProps) {
-  const { stats, isLoading, error, startFast, endFast } = useFasting();
+  const { stats, isLoading, error, startFast, endFast, refetch } = useFasting();
   const { toasts, showToast, dismissToast } = useToast();
   const [selectedProtocol, setSelectedProtocol] = useState('16:8');
   const [isStarting, setIsStarting] = useState(false);
@@ -34,8 +34,11 @@ export function FastingView({ className }: FastingViewProps) {
 
   if (error || !stats) {
     return (
-      <Container className={className}>
-        <Body>{MESSAGES.COMMON.ERROR}</Body>
+      <Container className={`${className} items-center justify-center min-h-[60vh]`}>
+        <span className="text-5xl">⚠️</span>
+        <Heading>Something went wrong</Heading>
+        <Body className="text-center">Could not load fasting data. Please try again.</Body>
+        <Button onClick={() => refetch()}>{MESSAGES.COMMON.RETRY}</Button>
       </Container>
     );
   }
@@ -57,16 +60,26 @@ export function FastingView({ className }: FastingViewProps) {
 
   const handleStartFast = async () => {
     setIsStarting(true);
-    await startFast(selectedProtocol);
-    showToast('Fast started! Stay strong.');
-    setIsStarting(false);
+    try {
+      await startFast(selectedProtocol);
+      showToast('Fast started! Stay strong.');
+    } catch {
+      showToast('Failed to start fast. Please try again.', 'error');
+    } finally {
+      setIsStarting(false);
+    }
   };
 
   const handleEndFast = async () => {
     setIsEnding(true);
-    await endFast();
-    showToast('Fast completed! Well done.');
-    setIsEnding(false);
+    try {
+      await endFast();
+      showToast('Fast completed! Well done.');
+    } catch {
+      showToast('Failed to end fast. Please try again.', 'error');
+    } finally {
+      setIsEnding(false);
+    }
   };
 
   const isEmpty = stats.total_fasts === 0 && !hasActiveSession;

@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Heading, Subheading, Body, Caption, Score } from '@/components/ui/Typography';
+import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { PillarCard } from '@/components/shared-components/PillarCard';
 import { SkeletonView } from '@/components/ui/Skeleton';
@@ -13,7 +14,7 @@ import { DashboardViewProps } from './types';
 
 export function DashboardView({ className }: DashboardViewProps) {
   const router = useRouter();
-  const { data, isLoading, error } = useDashboard();
+  const { data, isLoading, error, refetch } = useDashboard();
 
   if (isLoading) {
     return (
@@ -25,8 +26,13 @@ export function DashboardView({ className }: DashboardViewProps) {
 
   if (error || !data) {
     return (
-      <Container className={className}>
-        <Body>{MESSAGES.COMMON.ERROR}</Body>
+      <Container className={`${className} items-center justify-center min-h-[60vh]`}>
+        <span className="text-5xl">⚠️</span>
+        <Heading>We&apos;ll be right back</Heading>
+        <Body className="text-center">
+          Our servers are taking a quick break. Please try again in a moment.
+        </Body>
+        <Button onClick={() => refetch()}>{MESSAGES.COMMON.RETRY}</Button>
       </Container>
     );
   }

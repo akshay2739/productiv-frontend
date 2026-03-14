@@ -58,7 +58,6 @@ export const FASTING_PROTOCOL_LABELS: Record<string, string> = {
   '18:6': '18:6 Extended',
   '20:4': '20:4 Warrior',
   'OMAD': 'OMAD (One Meal a Day)',
-  '36h': '36 Hour Fast',
 };
 
 export const MEDITATION_DURATIONS: { value: number; label: string }[] = [

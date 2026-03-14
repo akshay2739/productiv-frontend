@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Container } from '@/components/ui/Container';
-import { Heading, Subheading, Body, Score } from '@/components/ui/Typography';
+import { Heading, Subheading, Body, Score, Caption } from '@/components/ui/Typography';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { PillSelector } from '@/components/ui/PillSelector';
@@ -35,7 +35,7 @@ const DURATION_OPTIONS = [
 ];
 
 export function GymView({ className }: GymViewProps) {
-  const { stats, isLoading, error, logWorkout } = useGym();
+  const { stats, isLoading, error, logWorkout, refetch } = useGym();
   const { toasts, showToast, dismissToast } = useToast();
   const [selectedWorkoutType, setSelectedWorkoutType] = useState('strength');
   const [selectedDuration, setSelectedDuration] = useState('60');
@@ -52,8 +52,11 @@ export function GymView({ className }: GymViewProps) {
 
   if (error || !stats) {
     return (
-      <Container className={className}>
-        <Body>{MESSAGES.COMMON.ERROR}</Body>
+      <Container className={`${className} items-center justify-center min-h-[60vh]`}>
+        <span className="text-5xl">⚠️</span>
+        <Heading>Something went wrong</Heading>
+        <Body className="text-center">Could not load gym data. Please try again.</Body>
+        <Button onClick={() => refetch()}>{MESSAGES.COMMON.RETRY}</Button>
       </Container>
     );
   }
@@ -69,13 +72,18 @@ export function GymView({ className }: GymViewProps) {
 
   const handleLogWorkout = async () => {
     setIsLogging(true);
-    await logWorkout({
-      workout_type: selectedWorkoutType as WorkoutType,
-      duration_min: selectedDuration ? Number(selectedDuration) : undefined,
-      energy_level: selectedEnergyLevel ? Number(selectedEnergyLevel) : undefined,
-    });
-    showToast('Workout logged! Great effort.');
-    setIsLogging(false);
+    try {
+      await logWorkout({
+        workout_type: selectedWorkoutType as WorkoutType,
+        duration_min: selectedDuration ? Number(selectedDuration) : undefined,
+        energy_level: selectedEnergyLevel ? Number(selectedEnergyLevel) : undefined,
+      });
+      showToast('Workout logged! Great effort.');
+    } catch {
+      showToast('Failed to log workout. Please try again.', 'error');
+    } finally {
+      setIsLogging(false);
+    }
   };
 
   const isEmpty = stats.workouts_this_month === 0 && !stats.logged_today;

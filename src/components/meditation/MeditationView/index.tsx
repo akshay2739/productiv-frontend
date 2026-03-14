@@ -26,7 +26,7 @@ const MOOD_OPTIONS = [
 ];
 
 export function MeditationView({ className }: MeditationViewProps) {
-  const { stats, isLoading, error, startSession, endSession } = useMeditation();
+  const { stats, isLoading, error, startSession, endSession, refetch } = useMeditation();
   const { toasts, showToast, dismissToast } = useToast();
   const [selectedDuration, setSelectedDuration] = useState('10');
   const [selectedMoodBefore, setSelectedMoodBefore] = useState('3');
@@ -44,8 +44,11 @@ export function MeditationView({ className }: MeditationViewProps) {
 
   if (error || !stats) {
     return (
-      <Container className={className}>
-        <Body>{MESSAGES.COMMON.ERROR}</Body>
+      <Container className={`${className} items-center justify-center min-h-[60vh]`}>
+        <span className="text-5xl">⚠️</span>
+        <Heading>Something went wrong</Heading>
+        <Body className="text-center">Could not load meditation data. Please try again.</Body>
+        <Button onClick={() => refetch()}>{MESSAGES.COMMON.RETRY}</Button>
       </Container>
     );
   }
@@ -67,21 +70,31 @@ export function MeditationView({ className }: MeditationViewProps) {
 
   const handleStartSession = async () => {
     setIsStarting(true);
-    await startSession({
-      target_minutes: Number(selectedDuration),
-      mood_before: selectedMoodBefore ? Number(selectedMoodBefore) : undefined,
-    });
-    showToast('Session started. Find your calm.');
-    setIsStarting(false);
+    try {
+      await startSession({
+        target_minutes: Number(selectedDuration),
+        mood_before: selectedMoodBefore ? Number(selectedMoodBefore) : undefined,
+      });
+      showToast('Session started. Find your calm.');
+    } catch {
+      showToast('Failed to start session. Please try again.', 'error');
+    } finally {
+      setIsStarting(false);
+    }
   };
 
   const handleEndSession = async () => {
     setIsEnding(true);
-    await endSession(
-      selectedMoodAfter ? { mood_after: Number(selectedMoodAfter) } : undefined,
-    );
-    showToast('Session complete. Namaste.');
-    setIsEnding(false);
+    try {
+      await endSession(
+        selectedMoodAfter ? { mood_after: Number(selectedMoodAfter) } : undefined,
+      );
+      showToast('Session complete. Namaste.');
+    } catch {
+      showToast('Failed to end session. Please try again.', 'error');
+    } finally {
+      setIsEnding(false);
+    }
   };
 
   const isEmpty = stats.total_sessions === 0 && !hasActiveSession;

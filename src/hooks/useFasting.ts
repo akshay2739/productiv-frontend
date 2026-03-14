@@ -33,7 +33,9 @@ export function useFasting() {
       await apiPost(API_ROUTES.FASTING.START, { protocol });
       await refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      throw err;
     }
   }, [refetch]);
 
@@ -43,7 +45,9 @@ export function useFasting() {
       await apiPost(API_ROUTES.FASTING.END);
       await refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      throw err;
     }
   }, [refetch]);
 

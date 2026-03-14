@@ -18,7 +18,7 @@ import { formatDate } from '@/utils/format';
 import { RetentionViewProps } from './types';
 
 export function RetentionView({ className }: RetentionViewProps) {
-  const { stats, isLoading, error, startTracking, resetCounter } = useRetention();
+  const { stats, isLoading, error, startTracking, resetCounter, refetch } = useRetention();
   const { toasts, showToast, dismissToast } = useToast();
   const [isStarting, setIsStarting] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
@@ -33,8 +33,11 @@ export function RetentionView({ className }: RetentionViewProps) {
 
   if (error || !stats) {
     return (
-      <Container className={className}>
-        <Body>{MESSAGES.COMMON.ERROR}</Body>
+      <Container className={`${className} items-center justify-center min-h-[60vh]`}>
+        <span className="text-5xl">⚠️</span>
+        <Heading>Something went wrong</Heading>
+        <Body className="text-center">Could not load retention data. Please try again.</Body>
+        <Button onClick={() => refetch()}>{MESSAGES.COMMON.RETRY}</Button>
       </Container>
     );
   }
@@ -47,16 +50,26 @@ export function RetentionView({ className }: RetentionViewProps) {
 
   const handleStartTracking = async () => {
     setIsStarting(true);
-    await startTracking();
-    showToast('Tracking started. Stay disciplined.');
-    setIsStarting(false);
+    try {
+      await startTracking();
+      showToast('Tracking started. Stay disciplined.');
+    } catch {
+      showToast('Failed to start tracking. Please try again.', 'error');
+    } finally {
+      setIsStarting(false);
+    }
   };
 
   const handleResetCounter = async () => {
     setIsResetting(true);
-    await resetCounter();
-    showToast('Counter reset. Every day is a fresh start.', 'error');
-    setIsResetting(false);
+    try {
+      await resetCounter();
+      showToast('Counter reset. Every day is a fresh start.', 'error');
+    } catch {
+      showToast('Failed to reset. Please try again.', 'error');
+    } finally {
+      setIsResetting(false);
+    }
   };
 
   return (

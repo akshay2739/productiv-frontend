@@ -33,7 +33,9 @@ export function useRetention() {
       await apiPost(API_ROUTES.RETENTION.START);
       await refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      throw err;
     }
   }, [refetch]);
 
@@ -43,7 +45,9 @@ export function useRetention() {
       await apiPost(API_ROUTES.RETENTION.RESET, reason ? { reason } : undefined);
       await refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      throw err;
     }
   }, [refetch]);
 

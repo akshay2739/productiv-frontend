@@ -42,7 +42,9 @@ export function useMeditation() {
       await apiPost(API_ROUTES.MEDITATION.START, req);
       await refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      throw err;
     }
   }, [refetch]);
 
@@ -52,7 +54,9 @@ export function useMeditation() {
       await apiPost(API_ROUTES.MEDITATION.END, req);
       await refetch();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      throw err;
     }
   }, [refetch]);
 
