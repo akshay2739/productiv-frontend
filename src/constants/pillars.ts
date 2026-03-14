@@ -71,5 +71,5 @@ export const MEDITATION_DURATIONS: { value: number; label: string }[] = [
 ];
 
 export const RETENTION_MILESTONES: number[] = [
-  7, 14, 21, 30, 60, 90, 120, 180, 365,
+  7, 14, 30, 60, 90, 180, 365,
 ];
