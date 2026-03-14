@@ -4,10 +4,10 @@ import type { ProgressRingProps } from './types';
 
 export function ProgressRing({
   progress,
-  size = 120,
-  strokeWidth = 8,
+  size = 160,
+  strokeWidth = 10,
   color,
-  trackColor = 'rgba(255, 255, 255, 0.1)',
+  trackColor = 'rgba(255, 255, 255, 0.06)',
   children,
   className = '',
 }: ProgressRingProps) {
@@ -17,7 +17,12 @@ export function ProgressRing({
   const strokeDashoffset = circumference - (clampedProgress / 100) * circumference;
 
   return (
-    <div className={`relative inline-flex items-center justify-center self-center ${className}`}>
+    <div
+      className={`relative inline-flex items-center justify-center self-center ${className}`}
+      style={{
+        filter: `drop-shadow(0 0 12px ${color}30)`,
+      }}
+    >
       <svg
         width={size}
         height={size}

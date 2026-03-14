@@ -19,12 +19,19 @@ export function PillSelector({
             key={option.value}
             type="button"
             onClick={() => onChange(option.value)}
-            className={`rounded-[var(--radius-full)] px-[var(--spacing-md)] py-[var(--spacing-xs)] text-[length:var(--text-sm)] font-medium transition-colors duration-[var(--transition-fast)] ${
+            className={`rounded-[var(--radius-full)] border px-[var(--spacing-md)] py-[var(--spacing-xs)] text-[length:var(--text-sm)] font-medium transition-all duration-[var(--transition-fast)] ${
               isSelected
-                ? 'text-white'
-                : 'bg-surface text-text-secondary hover:bg-surface-hover'
+                ? 'border-transparent text-white'
+                : 'border-border-strong bg-surface text-text-secondary hover:bg-surface-hover'
             }`}
-            style={isSelected && pillarColor ? { backgroundColor: pillarColor } : undefined}
+            style={
+              isSelected && pillarColor
+                ? {
+                    backgroundColor: pillarColor,
+                    boxShadow: `0 2px 8px ${pillarColor}30`,
+                  }
+                : undefined
+            }
           >
             {option.label}
           </button>

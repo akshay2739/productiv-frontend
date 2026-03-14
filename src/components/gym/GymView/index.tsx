@@ -32,9 +32,9 @@ const DURATION_OPTIONS = [
 
 export function GymView({ className }: GymViewProps) {
   const { stats, isLoading, error, logWorkout } = useGym();
-  const [selectedWorkoutType, setSelectedWorkoutType] = useState('');
-  const [selectedDuration, setSelectedDuration] = useState('');
-  const [selectedEnergyLevel, setSelectedEnergyLevel] = useState('');
+  const [selectedWorkoutType, setSelectedWorkoutType] = useState('strength');
+  const [selectedDuration, setSelectedDuration] = useState('60');
+  const [selectedEnergyLevel, setSelectedEnergyLevel] = useState('3');
   const [isLogging, setIsLogging] = useState(false);
 
   if (isLoading) {

@@ -13,7 +13,7 @@ export const PILLAR_CONFIGS: PillarConfig[] = [
   {
     type: 'fasting',
     name: 'Fasting',
-    icon: 'clock',
+    icon: '⏱️',
     color: 'text-amber-400',
     route: APP_ROUTES.FASTING,
     label: 'Intermittent Fasting',
@@ -21,7 +21,7 @@ export const PILLAR_CONFIGS: PillarConfig[] = [
   {
     type: 'gym',
     name: 'Gym',
-    icon: 'dumbbell',
+    icon: '🏋️',
     color: 'text-red-400',
     route: APP_ROUTES.GYM,
     label: 'Gym & Training',
@@ -29,7 +29,7 @@ export const PILLAR_CONFIGS: PillarConfig[] = [
   {
     type: 'meditation',
     name: 'Meditation',
-    icon: 'brain',
+    icon: '🧘',
     color: 'text-purple-400',
     route: APP_ROUTES.MEDITATION,
     label: 'Meditation & Mindfulness',
@@ -37,7 +37,7 @@ export const PILLAR_CONFIGS: PillarConfig[] = [
   {
     type: 'retention',
     name: 'Retention',
-    icon: 'flame',
+    icon: '🔥',
     color: 'text-orange-400',
     route: APP_ROUTES.RETENTION,
     label: 'Semen Retention',

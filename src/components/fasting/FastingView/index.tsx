@@ -16,7 +16,7 @@ import { FastingViewProps } from './types';
 
 export function FastingView({ className }: FastingViewProps) {
   const { stats, isLoading, error, startFast, endFast } = useFasting();
-  const [selectedProtocol, setSelectedProtocol] = useState('');
+  const [selectedProtocol, setSelectedProtocol] = useState('16:8');
   const [isStarting, setIsStarting] = useState(false);
   const [isEnding, setIsEnding] = useState(false);
 
@@ -68,7 +68,7 @@ export function FastingView({ className }: FastingViewProps) {
       <Heading>{MESSAGES.FASTING.HEADING}</Heading>
 
       {hasActiveSession ? (
-        <div className="flex flex-col gap-[var(--spacing-md)]">
+        <div className="flex flex-col items-center gap-[var(--spacing-md)]">
           <Subheading>{MESSAGES.FASTING.CURRENT_FAST}</Subheading>
           <ProgressRing progress={progress} color={PILLAR_COLORS.fasting}>
             <Timer startTime={activeSession.start_time} />

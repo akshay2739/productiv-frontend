@@ -24,8 +24,8 @@ const MOOD_OPTIONS = [
 
 export function MeditationView({ className }: MeditationViewProps) {
   const { stats, isLoading, error, startSession, endSession } = useMeditation();
-  const [selectedDuration, setSelectedDuration] = useState('');
-  const [selectedMoodBefore, setSelectedMoodBefore] = useState('');
+  const [selectedDuration, setSelectedDuration] = useState('10');
+  const [selectedMoodBefore, setSelectedMoodBefore] = useState('3');
   const [selectedMoodAfter, setSelectedMoodAfter] = useState('');
   const [isStarting, setIsStarting] = useState(false);
   const [isEnding, setIsEnding] = useState(false);
@@ -83,7 +83,7 @@ export function MeditationView({ className }: MeditationViewProps) {
       <Heading>{MESSAGES.MEDITATION.HEADING}</Heading>
 
       {hasActiveSession ? (
-        <div className="flex flex-col gap-[var(--spacing-md)]">
+        <div className="flex flex-col items-center gap-[var(--spacing-md)]">
           <ProgressRing progress={progress} color={PILLAR_COLORS.meditation}>
             <Timer startTime={activeSession.start_time} />
           </ProgressRing>

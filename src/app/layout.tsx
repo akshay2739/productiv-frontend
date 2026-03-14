@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { Container } from '@/components/ui/Container';
 import { AppTabBar } from '@/components/shared-components/AppTabBar';
 import { MESSAGES } from '@/constants/messages';
 import './globals.css';
@@ -30,9 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Container>
-          {children}
-        </Container>
+        {children}
         <AppTabBar />
       </body>
     </html>

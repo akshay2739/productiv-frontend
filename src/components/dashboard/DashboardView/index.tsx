@@ -41,7 +41,7 @@ export function DashboardView({ className }: DashboardViewProps) {
     <Container className={className}>
       <Heading>{MESSAGES.DASHBOARD.HEADING}</Heading>
 
-      <Card>
+      <Card className="items-center py-[var(--spacing-xl)]">
         <Caption>{MESSAGES.DASHBOARD.DISCIPLINE_SCORE}</Caption>
         <Score>{data.discipline_score}</Score>
       </Card>
