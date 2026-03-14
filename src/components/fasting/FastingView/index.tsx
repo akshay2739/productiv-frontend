@@ -1,0 +1,119 @@
+'use client';
+
+import { useState } from 'react';
+import { Container } from '@/components/ui/Container';
+import { Heading, Subheading, Body, Caption } from '@/components/ui/Typography';
+import { Button } from '@/components/ui/Button';
+import { PillSelector } from '@/components/ui/PillSelector';
+import { ProgressRing } from '@/components/ui/ProgressRing';
+import { StatCard } from '@/components/ui/StatCard';
+import { CalendarStrip } from '@/components/ui/CalendarStrip';
+import { Timer } from '@/components/shared-components/Timer';
+import { useFasting } from '@/hooks/useFasting';
+import { MESSAGES } from '@/constants/messages';
+import { FASTING_PROTOCOL_LABELS, PILLAR_COLORS } from '@/constants/pillars';
+import { FastingViewProps } from './types';
+
+export function FastingView({ className }: FastingViewProps) {
+  const { stats, isLoading, error, startFast, endFast } = useFasting();
+  const [selectedProtocol, setSelectedProtocol] = useState('');
+  const [isStarting, setIsStarting] = useState(false);
+  const [isEnding, setIsEnding] = useState(false);
+
+  if (isLoading) {
+    return (
+      <Container className={className}>
+        <Body>{MESSAGES.COMMON.LOADING}</Body>
+      </Container>
+    );
+  }
+
+  if (error || !stats) {
+    return (
+      <Container className={className}>
+        <Body>{MESSAGES.COMMON.ERROR}</Body>
+      </Container>
+    );
+  }
+
+  const protocolOptions = Object.entries(FASTING_PROTOCOL_LABELS).map(([value, label]) => ({
+    value,
+    label,
+  }));
+
+  const activeSession = stats.active_session;
+  const hasActiveSession = !!activeSession;
+
+  const elapsedHours = hasActiveSession
+    ? (Date.now() - new Date(activeSession.start_time).getTime()) / (1000 * 60 * 60)
+    : 0;
+  const progress = hasActiveSession
+    ? Math.min((elapsedHours / activeSession.target_hours) * 100, 100)
+    : 0;
+
+  const handleStartFast = async () => {
+    setIsStarting(true);
+    await startFast(selectedProtocol);
+    setIsStarting(false);
+  };
+
+  const handleEndFast = async () => {
+    setIsEnding(true);
+    await endFast();
+    setIsEnding(false);
+  };
+
+  return (
+    <Container className={className}>
+      <Heading>{MESSAGES.FASTING.HEADING}</Heading>
+
+      {hasActiveSession ? (
+        <div className="flex flex-col gap-[var(--spacing-md)]">
+          <Subheading>{MESSAGES.FASTING.CURRENT_FAST}</Subheading>
+          <ProgressRing progress={progress} color={PILLAR_COLORS.fasting}>
+            <Timer startTime={activeSession.start_time} />
+          </ProgressRing>
+          <Caption>
+            {MESSAGES.FASTING.TARGET_HOURS}: {activeSession.target_hours}
+          </Caption>
+          <Button
+            pillarColor={PILLAR_COLORS.fasting}
+            onClick={handleEndFast}
+            isLoading={isEnding}
+          >
+            {MESSAGES.FASTING.END_BUTTON}
+          </Button>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-[var(--spacing-md)]">
+          <Subheading>{MESSAGES.FASTING.SELECT_PROTOCOL}</Subheading>
+          <PillSelector
+            options={protocolOptions}
+            selectedValue={selectedProtocol}
+            onChange={setSelectedProtocol}
+            pillarColor={PILLAR_COLORS.fasting}
+          />
+          <Button
+            pillarColor={PILLAR_COLORS.fasting}
+            onClick={handleStartFast}
+            isLoading={isStarting}
+            disabled={!selectedProtocol}
+          >
+            {MESSAGES.FASTING.START_BUTTON}
+          </Button>
+        </div>
+      )}
+
+      <Subheading>{MESSAGES.FASTING.STATS_HEADING}</Subheading>
+      <div className="grid grid-cols-2 gap-[var(--spacing-md)]">
+        <StatCard label={MESSAGES.FASTING.CURRENT_STREAK} value={stats.current_streak} />
+        <StatCard label={MESSAGES.FASTING.AVERAGE_DURATION} value={`${stats.average_duration_hours.toFixed(1)}h`} />
+        <StatCard label={MESSAGES.FASTING.LONGEST_STREAK} value={stats.longest_streak} />
+        <StatCard label={MESSAGES.FASTING.TOTAL_FASTS} value={stats.total_fasts} />
+      </div>
+
+      <Subheading>{MESSAGES.COMMON.CALENDAR}</Subheading>
+      <CalendarStrip days={stats.calendar_days} pillarColor={PILLAR_COLORS.fasting} />
+    </Container>
+  );
+}
