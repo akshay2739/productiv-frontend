@@ -7,6 +7,7 @@ export const PILLAR_COLORS: Record<PillarType, string> = {
   gym: '#4a9eff',
   meditation: '#9b59b6',
   retention: '#2ecc71',
+  reading: '#f39c12',
 };
 
 export const PILLAR_CONFIGS: PillarConfig[] = [
@@ -35,12 +36,12 @@ export const PILLAR_CONFIGS: PillarConfig[] = [
     label: 'Meditation & Mindfulness',
   },
   {
-    type: 'retention',
-    name: 'Retention',
-    icon: '🔥',
-    color: 'text-orange-400',
-    route: APP_ROUTES.RETENTION,
-    label: 'Retention',
+    type: 'reading',
+    name: 'Reading',
+    icon: '📚',
+    color: 'text-yellow-400',
+    route: APP_ROUTES.READING,
+    label: 'Reading & Books',
   },
 ];
 

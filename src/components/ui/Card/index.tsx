@@ -7,6 +7,7 @@ const tintClasses: Record<PillarName, string> = {
   gym: 'bg-pillar-gym-tint border-pillar-gym/20',
   meditation: 'bg-pillar-meditation-tint border-pillar-meditation/20',
   retention: 'bg-pillar-retention-tint border-pillar-retention/20',
+  reading: 'bg-pillar-reading-tint border-pillar-reading/20',
 };
 
 export function Card({ children, className = '', onClick, pillarTint }: CardProps) {

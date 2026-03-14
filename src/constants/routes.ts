@@ -4,4 +4,5 @@ export const APP_ROUTES = {
   GYM: '/gym',
   MEDITATION: '/meditation',
   RETENTION: '/retention',
+  READING: '/reading',
 } as const;

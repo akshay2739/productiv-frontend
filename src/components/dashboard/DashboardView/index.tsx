@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Heading, Subheading, Body, Caption, Score } from '@/components/ui/Typography';
@@ -15,6 +16,7 @@ import { DashboardViewProps } from './types';
 export function DashboardView({ className }: DashboardViewProps) {
   const router = useRouter();
   const { data, isLoading, error, refetch } = useDashboard();
+  const [showTooltip, setShowTooltip] = useState(false);
 
   if (isLoading) {
     return (
@@ -48,15 +50,36 @@ export function DashboardView({ className }: DashboardViewProps) {
     <Container className={className}>
       <Heading>{MESSAGES.DASHBOARD.HEADING}</Heading>
 
-      <Card className="items-center py-[var(--spacing-xl)]">
-        <Caption>{MESSAGES.DASHBOARD.DISCIPLINE_SCORE}</Caption>
+      <Card className="items-center py-[var(--spacing-xl)] relative">
+        <div className="flex items-center gap-[var(--spacing-xs)]">
+          <Caption>{MESSAGES.DASHBOARD.DISCIPLINE_SCORE}</Caption>
+          <button
+            onClick={() => setShowTooltip(!showTooltip)}
+            className="w-5 h-5 rounded-full border border-border-strong text-text-tertiary text-[length:var(--text-xs)] flex items-center justify-center hover:text-text-primary transition-colors"
+          >
+            ?
+          </button>
+        </div>
+        {showTooltip && (
+          <div className="absolute top-full mt-2 left-4 right-4 z-10 rounded-xl border border-border-strong bg-bg-secondary p-[var(--spacing-md)] shadow-lg">
+            <Body className="text-[length:var(--text-sm)]">
+              Your Discipline Score is the sum of your current streaks across all active pillars. Each day you complete a pillar activity, that pillar&apos;s streak increases by 1. Missing a day resets that streak. Stay consistent across all pillars to maximize your score.
+            </Body>
+            <button
+              onClick={() => setShowTooltip(false)}
+              className="mt-2 text-[length:var(--text-xs)] text-text-tertiary hover:text-text-primary"
+            >
+              Got it
+            </button>
+          </div>
+        )}
         <div className="flex items-baseline gap-1">
           <Score>{data.discipline_score}</Score>
           <span className="text-[length:var(--text-lg)] font-medium text-text-tertiary">
             / 100
           </span>
         </div>
-        <Caption>Based on streaks and consistency across all pillars</Caption>
+        <Caption>Sum of current streaks across all pillars</Caption>
       </Card>
 
       <Subheading>{MESSAGES.DASHBOARD.PILLARS_HEADING}</Subheading>

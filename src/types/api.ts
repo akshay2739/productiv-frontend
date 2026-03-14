@@ -1,4 +1,4 @@
-export type PillarType = 'fasting' | 'gym' | 'meditation' | 'retention';
+export type PillarType = 'fasting' | 'gym' | 'meditation' | 'retention' | 'reading';
 
 export type WorkoutType = 'strength' | 'cardio' | 'hiit' | 'yoga' | 'sports' | 'swimming';
 
@@ -122,6 +122,31 @@ export interface RetentionStats {
   milestones: Milestone[];
   active_streak?: RetentionStreak;
   past_streaks: RetentionStreak[];
+}
+
+export interface ReadingSession {
+  id: number;
+  user_id: number;
+  book_name: string;
+  pages: number;
+  logged_at: string;
+  created_at: string;
+}
+
+export interface BookSummary {
+  book_name: string;
+  total_pages: number;
+  sessions: number;
+}
+
+export interface ReadingStats {
+  current_streak: number;
+  longest_streak: number;
+  total_pages: number;
+  total_sessions: number;
+  books_read: BookSummary[];
+  calendar_days: CalendarDay[];
+  logged_today: boolean;
 }
 
 export interface ErrorResponse {

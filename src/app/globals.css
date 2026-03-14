@@ -25,18 +25,21 @@
   --color-pillar-gym: #4a9eff;
   --color-pillar-meditation: #9b59b6;
   --color-pillar-retention: #2ecc71;
+  --color-pillar-reading: #f39c12;
 
   /* Pillar Background Tints */
   --color-pillar-fasting-tint: rgba(233, 69, 96, 0.1);
   --color-pillar-gym-tint: rgba(74, 158, 255, 0.1);
   --color-pillar-meditation-tint: rgba(155, 89, 182, 0.1);
   --color-pillar-retention-tint: rgba(46, 204, 113, 0.1);
+  --color-pillar-reading-tint: rgba(243, 156, 18, 0.1);
 
   /* Pillar Glow */
   --color-pillar-fasting-glow: rgba(233, 69, 96, 0.3);
   --color-pillar-gym-glow: rgba(74, 158, 255, 0.3);
   --color-pillar-meditation-glow: rgba(155, 89, 182, 0.3);
   --color-pillar-retention-glow: rgba(46, 204, 113, 0.3);
+  --color-pillar-reading-glow: rgba(243, 156, 18, 0.3);
 
   /* Status */
   --color-success: #2ecc71;

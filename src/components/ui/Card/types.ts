@@ -1,4 +1,4 @@
-export type PillarName = 'fasting' | 'gym' | 'meditation' | 'retention';
+export type PillarName = 'fasting' | 'gym' | 'meditation' | 'retention' | 'reading';
 
 export interface CardProps {
   children: React.ReactNode;

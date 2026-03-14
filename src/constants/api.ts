@@ -26,5 +26,9 @@ export const API_ROUTES = {
     START: `${apiPath}/retention/start`,
     RESET: `${apiPath}/retention/reset`,
   },
+  READING: {
+    STATS: `${apiPath}/reading/stats`,
+    LOG: `${apiPath}/reading/log`,
+  },
   HEALTH: `${API_BASE_URL}/health`,
 } as const;
