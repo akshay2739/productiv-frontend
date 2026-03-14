@@ -42,12 +42,19 @@ export interface FastingSession {
   created_at: string;
 }
 
+export interface FastingCalendarDay {
+  date: string;
+  has_activity: boolean;
+  is_today: boolean;
+  duration_hours?: number;
+}
+
 export interface FastingStats {
   current_streak: number;
   longest_streak: number;
   average_duration_hours: number;
   total_fasts: number;
-  calendar_days: CalendarDay[];
+  calendar_days: FastingCalendarDay[];
   active_session?: FastingSession;
 }
 

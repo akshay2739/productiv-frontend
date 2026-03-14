@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container';
 import { Heading, Subheading, Body, Caption, Score } from '@/components/ui/Typography';
 import { Card } from '@/components/ui/Card';
 import { PillarCard } from '@/components/shared-components/PillarCard';
+import { SkeletonView } from '@/components/ui/Skeleton';
 import { useDashboard } from '@/hooks/useDashboard';
 import { MESSAGES } from '@/constants/messages';
 import { PILLAR_CONFIGS } from '@/constants/pillars';
@@ -17,7 +18,7 @@ export function DashboardView({ className }: DashboardViewProps) {
   if (isLoading) {
     return (
       <Container className={className}>
-        <Body>{MESSAGES.COMMON.LOADING}</Body>
+        <SkeletonView variant="dashboard" />
       </Container>
     );
   }
@@ -43,7 +44,13 @@ export function DashboardView({ className }: DashboardViewProps) {
 
       <Card className="items-center py-[var(--spacing-xl)]">
         <Caption>{MESSAGES.DASHBOARD.DISCIPLINE_SCORE}</Caption>
-        <Score>{data.discipline_score}</Score>
+        <div className="flex items-baseline gap-1">
+          <Score>{data.discipline_score}</Score>
+          <span className="text-[length:var(--text-lg)] font-medium text-text-tertiary">
+            / 100
+          </span>
+        </div>
+        <Caption>Based on streaks and consistency across all pillars</Caption>
       </Card>
 
       <Subheading>{MESSAGES.DASHBOARD.PILLARS_HEADING}</Subheading>

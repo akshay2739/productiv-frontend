@@ -3,10 +3,10 @@ import { PillarType, WorkoutType } from '@/types/api';
 import { APP_ROUTES } from './routes';
 
 export const PILLAR_COLORS: Record<PillarType, string> = {
-  fasting: '#fbbf24',
-  gym: '#f87171',
-  meditation: '#c084fc',
-  retention: '#fb923c',
+  fasting: '#e94560',
+  gym: '#4a9eff',
+  meditation: '#9b59b6',
+  retention: '#2ecc71',
 };
 
 export const PILLAR_CONFIGS: PillarConfig[] = [
@@ -40,7 +40,7 @@ export const PILLAR_CONFIGS: PillarConfig[] = [
     icon: '🔥',
     color: 'text-orange-400',
     route: APP_ROUTES.RETENTION,
-    label: 'Semen Retention',
+    label: 'Retention',
   },
 ];
 

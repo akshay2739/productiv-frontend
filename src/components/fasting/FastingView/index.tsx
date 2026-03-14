@@ -7,15 +7,19 @@ import { Button } from '@/components/ui/Button';
 import { PillSelector } from '@/components/ui/PillSelector';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { StatCard } from '@/components/ui/StatCard';
-import { CalendarStrip } from '@/components/ui/CalendarStrip';
+import { MonthCalendar } from '@/components/ui/MonthCalendar';
+import { SkeletonView } from '@/components/ui/Skeleton';
+import { ToastContainer } from '@/components/ui/Toast';
 import { Timer } from '@/components/shared-components/Timer';
 import { useFasting } from '@/hooks/useFasting';
+import { useToast } from '@/hooks/useToast';
 import { MESSAGES } from '@/constants/messages';
 import { FASTING_PROTOCOL_LABELS, PILLAR_COLORS } from '@/constants/pillars';
 import { FastingViewProps } from './types';
 
 export function FastingView({ className }: FastingViewProps) {
   const { stats, isLoading, error, startFast, endFast } = useFasting();
+  const { toasts, showToast, dismissToast } = useToast();
   const [selectedProtocol, setSelectedProtocol] = useState('16:8');
   const [isStarting, setIsStarting] = useState(false);
   const [isEnding, setIsEnding] = useState(false);
@@ -23,7 +27,7 @@ export function FastingView({ className }: FastingViewProps) {
   if (isLoading) {
     return (
       <Container className={className}>
-        <Body>{MESSAGES.COMMON.LOADING}</Body>
+        <SkeletonView variant="pillar" />
       </Container>
     );
   }
@@ -54,27 +58,32 @@ export function FastingView({ className }: FastingViewProps) {
   const handleStartFast = async () => {
     setIsStarting(true);
     await startFast(selectedProtocol);
+    showToast('Fast started! Stay strong.');
     setIsStarting(false);
   };
 
   const handleEndFast = async () => {
     setIsEnding(true);
     await endFast();
+    showToast('Fast completed! Well done.');
     setIsEnding(false);
   };
 
+  const isEmpty = stats.total_fasts === 0 && !hasActiveSession;
+
   return (
     <Container className={className}>
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       <Heading>{MESSAGES.FASTING.HEADING}</Heading>
 
       {hasActiveSession ? (
         <div className="flex flex-col items-center gap-[var(--spacing-md)]">
           <Subheading>{MESSAGES.FASTING.CURRENT_FAST}</Subheading>
-          <ProgressRing progress={progress} color={PILLAR_COLORS.fasting}>
+          <ProgressRing progress={progress} size={200} color={PILLAR_COLORS.fasting}>
             <Timer startTime={activeSession.start_time} />
           </ProgressRing>
           <Caption>
-            {MESSAGES.FASTING.TARGET_HOURS}: {activeSession.target_hours}
+            {MESSAGES.FASTING.TARGET_HOURS}: {activeSession.target_hours}h
           </Caption>
           <Button
             pillarColor={PILLAR_COLORS.fasting}
@@ -86,6 +95,9 @@ export function FastingView({ className }: FastingViewProps) {
         </div>
       ) : (
         <div className="flex flex-col gap-[var(--spacing-md)]">
+          {isEmpty && (
+            <Body className="text-center">{MESSAGES.FASTING.EMPTY_STATE}</Body>
+          )}
           <Subheading>{MESSAGES.FASTING.SELECT_PROTOCOL}</Subheading>
           <PillSelector
             options={protocolOptions}
@@ -112,8 +124,13 @@ export function FastingView({ className }: FastingViewProps) {
         <StatCard label={MESSAGES.FASTING.TOTAL_FASTS} value={stats.total_fasts} />
       </div>
 
-      <Subheading>{MESSAGES.COMMON.CALENDAR}</Subheading>
-      <CalendarStrip days={stats.calendar_days} pillarColor={PILLAR_COLORS.fasting} />
+      <MonthCalendar
+        days={stats.calendar_days.map((day) => ({
+          ...day,
+          label: day.duration_hours ? `${Math.round(day.duration_hours)}h` : undefined,
+        }))}
+        pillarColor={PILLAR_COLORS.fasting}
+      />
     </Container>
   );
 }

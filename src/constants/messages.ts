@@ -58,7 +58,7 @@ export const MESSAGES = {
     EMPTY_STATE: 'No meditation sessions yet. Start your first session to begin tracking.',
   },
   RETENTION: {
-    HEADING: 'Semen Retention',
+    HEADING: 'Retention',
     START_BUTTON: 'Start Tracking',
     RESET_BUTTON: 'Reset Counter',
     CURRENT_DAY: 'Current Day',
@@ -67,7 +67,7 @@ export const MESSAGES = {
     MILESTONES_HEADING: 'Milestones',
     PAST_STREAKS: 'Past Streaks',
     RESET_REASON_PLACEHOLDER: 'Reason for reset (optional)',
-    EMPTY_STATE: 'Not tracking yet. Start tracking to begin your journey.',
+    EMPTY_STATE: 'Not tracking yet. Start your journey today.',
   },
   COMMON: {
     LOADING: 'Loading...',

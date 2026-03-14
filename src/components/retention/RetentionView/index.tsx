@@ -7,21 +7,26 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { StatCard } from '@/components/ui/StatCard';
 import { ProgressRing } from '@/components/ui/ProgressRing';
+import { SkeletonView } from '@/components/ui/Skeleton';
+import { ToastContainer } from '@/components/ui/Toast';
 import { MilestoneGrid } from '@/components/shared-components/MilestoneGrid';
 import { useRetention } from '@/hooks/useRetention';
+import { useToast } from '@/hooks/useToast';
 import { MESSAGES } from '@/constants/messages';
 import { PILLAR_COLORS } from '@/constants/pillars';
+import { formatDate } from '@/utils/format';
 import { RetentionViewProps } from './types';
 
 export function RetentionView({ className }: RetentionViewProps) {
   const { stats, isLoading, error, startTracking, resetCounter } = useRetention();
+  const { toasts, showToast, dismissToast } = useToast();
   const [isStarting, setIsStarting] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
 
   if (isLoading) {
     return (
       <Container className={className}>
-        <Body>{MESSAGES.COMMON.LOADING}</Body>
+        <SkeletonView variant="pillar" />
       </Container>
     );
   }
@@ -43,17 +48,20 @@ export function RetentionView({ className }: RetentionViewProps) {
   const handleStartTracking = async () => {
     setIsStarting(true);
     await startTracking();
+    showToast('Tracking started. Stay disciplined.');
     setIsStarting(false);
   };
 
   const handleResetCounter = async () => {
     setIsResetting(true);
     await resetCounter();
+    showToast('Counter reset. Every day is a fresh start.', 'error');
     setIsResetting(false);
   };
 
   return (
     <Container className={className}>
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       <Heading>{MESSAGES.RETENTION.HEADING}</Heading>
 
       <ProgressRing progress={progress} color={PILLAR_COLORS.retention}>
@@ -62,7 +70,7 @@ export function RetentionView({ className }: RetentionViewProps) {
       </ProgressRing>
 
       {nextMilestone > 0 && (
-        <Caption>
+        <Caption className="text-center">
           {MESSAGES.RETENTION.NEXT_MILESTONE}: {nextMilestone} {MESSAGES.COMMON.DAYS}
         </Caption>
       )}
@@ -74,7 +82,6 @@ export function RetentionView({ className }: RetentionViewProps) {
 
           <Button
             variant="danger"
-            pillarColor={PILLAR_COLORS.retention}
             onClick={handleResetCounter}
             isLoading={isResetting}
           >
@@ -82,8 +89,8 @@ export function RetentionView({ className }: RetentionViewProps) {
           </Button>
         </div>
       ) : (
-        <div className="flex flex-col gap-[var(--spacing-md)]">
-          <Body>{MESSAGES.RETENTION.EMPTY_STATE}</Body>
+        <div className="flex flex-col items-center gap-[var(--spacing-md)]">
+          <Body className="text-center">{MESSAGES.RETENTION.EMPTY_STATE}</Body>
           <Button
             pillarColor={PILLAR_COLORS.retention}
             onClick={handleStartTracking}
@@ -107,7 +114,7 @@ export function RetentionView({ className }: RetentionViewProps) {
               <Body>
                 {streak.days_count} {streak.days_count === 1 ? MESSAGES.COMMON.DAY : MESSAGES.COMMON.DAYS}
               </Body>
-              <Caption>{streak.start_date}</Caption>
+              <Caption>Started {formatDate(streak.start_date)}</Caption>
             </Card>
           ))}
         </div>

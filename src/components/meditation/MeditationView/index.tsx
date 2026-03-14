@@ -8,8 +8,11 @@ import { PillSelector } from '@/components/ui/PillSelector';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { StatCard } from '@/components/ui/StatCard';
 import { CalendarStrip } from '@/components/ui/CalendarStrip';
+import { SkeletonView } from '@/components/ui/Skeleton';
+import { ToastContainer } from '@/components/ui/Toast';
 import { Timer } from '@/components/shared-components/Timer';
 import { useMeditation } from '@/hooks/useMeditation';
+import { useToast } from '@/hooks/useToast';
 import { MESSAGES } from '@/constants/messages';
 import { MEDITATION_DURATIONS, PILLAR_COLORS } from '@/constants/pillars';
 import { MeditationViewProps } from './types';
@@ -24,6 +27,7 @@ const MOOD_OPTIONS = [
 
 export function MeditationView({ className }: MeditationViewProps) {
   const { stats, isLoading, error, startSession, endSession } = useMeditation();
+  const { toasts, showToast, dismissToast } = useToast();
   const [selectedDuration, setSelectedDuration] = useState('10');
   const [selectedMoodBefore, setSelectedMoodBefore] = useState('3');
   const [selectedMoodAfter, setSelectedMoodAfter] = useState('');
@@ -33,7 +37,7 @@ export function MeditationView({ className }: MeditationViewProps) {
   if (isLoading) {
     return (
       <Container className={className}>
-        <Body>{MESSAGES.COMMON.LOADING}</Body>
+        <SkeletonView variant="pillar" />
       </Container>
     );
   }
@@ -67,6 +71,7 @@ export function MeditationView({ className }: MeditationViewProps) {
       target_minutes: Number(selectedDuration),
       mood_before: selectedMoodBefore ? Number(selectedMoodBefore) : undefined,
     });
+    showToast('Session started. Find your calm.');
     setIsStarting(false);
   };
 
@@ -75,16 +80,20 @@ export function MeditationView({ className }: MeditationViewProps) {
     await endSession(
       selectedMoodAfter ? { mood_after: Number(selectedMoodAfter) } : undefined,
     );
+    showToast('Session complete. Namaste.');
     setIsEnding(false);
   };
 
+  const isEmpty = stats.total_sessions === 0 && !hasActiveSession;
+
   return (
     <Container className={className}>
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       <Heading>{MESSAGES.MEDITATION.HEADING}</Heading>
 
       {hasActiveSession ? (
         <div className="flex flex-col items-center gap-[var(--spacing-md)]">
-          <ProgressRing progress={progress} color={PILLAR_COLORS.meditation}>
+          <ProgressRing progress={progress} size={200} color={PILLAR_COLORS.meditation}>
             <Timer startTime={activeSession.start_time} />
           </ProgressRing>
 
@@ -106,6 +115,10 @@ export function MeditationView({ className }: MeditationViewProps) {
         </div>
       ) : (
         <div className="flex flex-col gap-[var(--spacing-md)]">
+          {isEmpty && (
+            <Body className="text-center">{MESSAGES.MEDITATION.EMPTY_STATE}</Body>
+          )}
+
           <Subheading>{MESSAGES.MEDITATION.SELECT_DURATION}</Subheading>
           <PillSelector
             options={durationOptions}
